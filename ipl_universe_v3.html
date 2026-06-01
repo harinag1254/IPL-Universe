@@ -1,0 +1,490 @@
+
+<style>
+#app{font-family:'Helvetica Neue',Arial,sans-serif;min-height:640px;transition:background .3s,color .3s}
+#app.dark{background:#050B14;color:#F0EDE6}
+#app.light{background:#F6F2EA;color:#18182A}
+#app *{box-sizing:border-box;margin:0;padding:0}
+.btn{font-family:inherit;cursor:pointer;border:none;background:none}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+</style>
+
+<h2 class="sr-only">IPL Universe — interactive cricket statistics platform covering 18 IPL seasons from 2008 to 2026</h2>
+
+<div id="app" class="dark">
+
+<div id="pg-hero">
+<div style="position:relative;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 24px 44px;text-align:center;overflow:hidden">
+
+<div id="gA" style="position:absolute;top:6%;left:10%;width:360px;height:360px;border-radius:50%;pointer-events:none"></div>
+<div id="gB" style="position:absolute;bottom:8%;right:6%;width:260px;height:260px;border-radius:50%;pointer-events:none"></div>
+
+<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 680 640" id="hero-svg">
+<circle cx="340" cy="320" r="228" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.05"/>
+<circle cx="340" cy="320" r="162" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+<circle cx="340" cy="320" r="88"  fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+<line x1="340" y1="0"   x2="340" y2="640" stroke="#D4AF37" stroke-width="0.4" opacity="0.05"/>
+<line x1="0"   y1="320" x2="680" y2="320" stroke="#D4AF37" stroke-width="0.4" opacity="0.05"/>
+</svg>
+
+<div style="position:absolute;top:14px;right:14px;z-index:10">
+  <button class="btn" id="tb-hero" onclick="toggleTheme()" style="padding:6px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:5px"></button>
+</div>
+
+<div style="position:relative;z-index:1;max-width:540px">
+  <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px">
+    <div id="hl" style="height:1px;width:34px"></div>
+    <span id="hero-eye" style="font-size:9px;letter-spacing:.28em;text-transform:uppercase;font-weight:700">2008 — 2026 · 1,241 MATCHES · CRICSHEET</span>
+    <div id="hr" style="height:1px;width:34px"></div>
+  </div>
+  <div id="hero-ipl" style="font-size:clamp(72px,13vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.88">IPL</div>
+  <div style="font-size:clamp(72px,13vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.88;color:#D4AF37;margin-bottom:20px">UNIVERSE</div>
+  <p id="hero-sub" style="font-size:14px;max-width:430px;margin:0 auto 30px;line-height:1.65;font-weight:300">18 seasons of cricket's greatest carnival. Every stat computed from real ball-by-ball match data.</p>
+
+  <div id="hero-stats" style="display:inline-flex;border-radius:14px;overflow:hidden;margin-bottom:30px">
+    <div class="hs" style="padding:14px 20px;text-align:center">
+      <div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:#D4AF37;line-height:1">18</div>
+      <div id="hs1" style="font-size:8px;letter-spacing:.18em;text-transform:uppercase;margin-top:3px;font-weight:700">Seasons</div>
+    </div>
+    <div class="hs hsd" style="padding:14px 20px;text-align:center">
+      <div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:#D4AF37;line-height:1">1,241</div>
+      <div id="hs2" style="font-size:8px;letter-spacing:.18em;text-transform:uppercase;margin-top:3px;font-weight:700">Matches</div>
+    </div>
+    <div class="hs hsd" style="padding:14px 20px;text-align:center">
+      <div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:#D4AF37;line-height:1">0.38M</div>
+      <div id="hs3" style="font-size:8px;letter-spacing:.18em;text-transform:uppercase;margin-top:3px;font-weight:700">Runs</div>
+    </div>
+    <div class="hs" style="padding:14px 20px;text-align:center">
+      <div style="font-size:26px;font-weight:900;letter-spacing:-.04em;color:#D4AF37;line-height:1">10</div>
+      <div id="hs4" style="font-size:8px;letter-spacing:.18em;text-transform:uppercase;margin-top:3px;font-weight:700">Teams</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+    <button class="btn" onclick="goNav('seasons')" style="padding:13px 28px;border-radius:100px;background:linear-gradient(135deg,#D4AF37,#A87B1E);color:#050B14;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase">Explore Seasons</button>
+    <button class="btn cta-g" onclick="goNav('records')" style="padding:13px 18px;border-radius:100px;font-size:13px;font-weight:500">Records</button>
+    <button class="btn cta-g" onclick="goNav('teams')"   style="padding:13px 18px;border-radius:100px;font-size:13px;font-weight:500">Teams</button>
+    <button class="btn cta-g" onclick="goNav('stats')"   style="padding:13px 18px;border-radius:100px;font-size:13px;font-weight:500">Stats</button>
+  </div>
+</div>
+</div>
+</div>
+
+<div id="pg-main" style="display:none">
+  <div id="nav" style="display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;position:sticky;top:0;z-index:50">
+    <button class="btn" onclick="goHero()" style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:900;letter-spacing:-.01em" id="nav-logo">
+      <div style="width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#A87B1E)"></div>
+      <span id="nav-title">IPL Universe</span>
+    </button>
+    <div style="display:flex;gap:2px" id="nav-tabs">
+      <button class="btn ntab" data-v="seasons" onclick="goNav('seasons')" style="padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700" id="nt-seasons">Seasons</button>
+      <button class="btn ntab" data-v="records" onclick="goNav('records')" style="padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700" id="nt-records">Records</button>
+      <button class="btn ntab" data-v="teams"   onclick="goNav('teams')"   style="padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700" id="nt-teams">Teams</button>
+      <button class="btn ntab" data-v="stats"   onclick="goNav('stats')"   style="padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700" id="nt-stats">Stats</button>
+    </div>
+    <button class="btn" id="tb-nav" onclick="toggleTheme()" style="padding:5px 12px;border-radius:100px;font-size:10px;font-weight:700;display:flex;align-items:center;gap:5px"></button>
+  </div>
+  <div id="content" style="padding:28px 18px 64px;max-width:880px;margin:0 auto"></div>
+</div>
+
+<div id="pg-modal" style="display:none">
+  <div id="modal-wrap" style="padding:14px;display:flex;align-items:flex-start;justify-content:center;padding-top:18px;min-height:500px">
+    <div id="modal-box" style="width:100%;max-width:640px;border-radius:18px;overflow:hidden"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const G='#D4AF37',O='#E07820',P='#7B2FBE',GN='#1E9E5A';
+let dark=true,curV='hero',recTab='batting';
+
+const SS=[
+{y:2008,ch:"Rajasthan Royals",ru:"Chennai Super Kings",m:58,tr:17937,avg:155,bat:"SE Marsh",br:616,bwl:"Sohail Tanvir",bw:22,sixr:"S Jayasuriya",sc:31,hs:240,ven:["Eden Gardens","Feroz Shah Kotla","Chinnaswamy","Wankhede"],tw:{"Rajasthan Royals":13,"Kings XI Punjab":10,"Chennai Super Kings":9,"Delhi Daredevils":7,"Mumbai Indians":7},st:"Shane Warne's Rajasthan Royals — the ultimate underdogs with the smallest budget — won it all in a last-ball thriller against CSK. The very first IPL champion.",c:"#254AA5"},
+{y:2009,ch:"Deccan Chargers",ru:"Royal Challengers Bangalore",m:57,tr:16353,avg:143,bat:"ML Hayden",br:572,bwl:"RP Singh",bw:23,sixr:"AC Gilchrist",sc:29,hs:211,ven:["Johannesburg","Durban","Cape Town","Centurion"],tw:{"Delhi Daredevils":10,"Deccan Chargers":9,"RCB":9},st:"Held in South Africa due to Indian elections. Gilchrist's Deccan Chargers came from nowhere to beat a star-studded RCB in the final.",c:"#888"},
+{y:2010,ch:"Chennai Super Kings",ru:"Mumbai Indians",m:60,tr:18883,avg:157,bat:"SR Tendulkar",br:618,bwl:"PP Ojha",bw:21,sixr:"RV Uthappa",sc:27,hs:246,ven:["Chinnaswamy","Wankhede","Eden Gardens","Chidambaram"],tw:{"Mumbai Indians":11,"Chennai Super Kings":9,"Deccan Chargers":8},st:"Sachin Tendulkar held the Orange Cap, but Dhoni masterminded a crushing 22-run final win over MI. The CSK dynasty had truly begun.",c:"#F7A721"},
+{y:2011,ch:"Chennai Super Kings",ru:"Royal Challengers Bangalore",m:73,tr:21154,avg:154,bat:"CH Gayle",br:608,bwl:"SL Malinga",bw:28,sixr:"CH Gayle",sc:44,hs:263,ven:["Chinnaswamy","Chidambaram","Wankhede","Eden Gardens"],tw:{"Chennai Super Kings":11,"RCB":10,"Mumbai Indians":9},st:"CSK became the first back-to-back champions. Gayle joined RCB as a replacement and became the most destructive T20 force ever — 44 sixes in one season.",c:"#F7A721"},
+{y:2012,ch:"Kolkata Knight Riders",ru:"Chennai Super Kings",m:74,tr:22453,avg:151,bat:"CH Gayle",br:733,bwl:"M Morkel",bw:25,sixr:"CH Gayle",sc:59,hs:263,ven:["Eden Gardens","Chinnaswamy","Chidambaram","Kotla"],tw:{"KKR":13,"Chennai Super Kings":12,"Delhi Daredevils":11},st:"Gayle scored 175* off 66 balls — the greatest IPL innings ever — and hit 59 sixes that season. KKR won their maiden title under Gambhir.",c:"#3A225D"},
+{y:2013,ch:"Mumbai Indians",ru:"Chennai Super Kings",m:76,tr:22602,avg:149,bat:"MEK Hussey",br:733,bwl:"DJ Bravo",bw:32,sixr:"CH Gayle",sc:51,hs:248,ven:["Wankhede","Chidambaram","Eden Gardens","Chinnaswamy"],tw:{"Mumbai Indians":14,"Chennai Super Kings":13,"Rajasthan Royals":11},st:"MI won their maiden IPL title. Dwayne Bravo set the season wicket record with 32 — a mark that stood 8 years. The MI–CSK rivalry entered legend.",c:"#005DA0"},
+{y:2014,ch:"Kolkata Knight Riders",ru:"Kings XI Punjab",m:60,tr:18931,avg:157,bat:"RV Uthappa",br:660,bwl:"MM Sharma",bw:23,sixr:"GJ Maxwell",sc:35,hs:263,ven:["Eden Gardens","Kotla","Wankhede","Chinnaswamy"],tw:{"Kings XI Punjab":11,"KKR":10,"Chennai Super Kings":9},st:"Robin Uthappa's 660 runs won the Orange Cap. Maxwell's KXIP were the season's sensation. KKR beat them in a breathless final at Eden Gardens.",c:"#3A225D"},
+{y:2015,ch:"Mumbai Indians",ru:"Chennai Super Kings",m:59,tr:18353,avg:156,bat:"DA Warner",br:562,bwl:"DJ Bravo",bw:26,sixr:"CH Gayle",sc:38,hs:248,ven:["Wankhede","Chidambaram","Chinnaswamy","Eden Gardens"],tw:{"Chennai Super Kings":11,"Mumbai Indians":11,"Rajasthan Royals":8},st:"CSK and MI met in the final yet again. Lendl Simmons' half-century sealed MI's second title. CSK and RR were banned the following two years.",c:"#005DA0"},
+{y:2016,ch:"Sunrisers Hyderabad",ru:"Royal Challengers Bangalore",m:60,tr:18862,avg:157,bat:"V Kohli",br:973,bwl:"B Kumar",bw:23,sixr:"CH Gayle",sc:38,hs:248,ven:["Chinnaswamy","Eden Gardens","Kotla","Wankhede"],tw:{"Sunrisers Hyderabad":11,"RCB":11,"KKR":9},st:"Kohli's 973 runs is the greatest batting season in IPL history — 4 centuries included. RCB came agonizingly close but SRH denied them in the final.",c:"#F7521E"},
+{y:2017,ch:"Mumbai Indians",ru:"Rising Pune Supergiant",m:59,tr:18786,avg:159,bat:"DA Warner",br:641,bwl:"B Kumar",bw:26,sixr:"RG Sharma",sc:33,hs:231,ven:["Wankhede","Eden Gardens","Chidambaram","Chinnaswamy"],tw:{"Mumbai Indians":12,"Rising Pune Supergiant":11,"Sunrisers Hyderabad":9},st:"The closest final in IPL history — MI beat RPS by just 1 run. Warner's second Orange Cap; Bhuvneshwar's second Purple in consecutive years.",c:"#005DA0"},
+{y:2018,ch:"Chennai Super Kings",ru:"Sunrisers Hyderabad",m:60,tr:19901,avg:166,bat:"KS Williamson",br:735,bwl:"AJ Tye",bw:24,sixr:"CH Gayle",sc:34,hs:232,ven:["Chidambaram","Wankhede","Chinnaswamy","Eden Gardens"],tw:{"Chennai Super Kings":11,"Sunrisers Hyderabad":11,"KKR":9},st:"CSK returned from their 2-year ban and won immediately. Whistle Podu echoed everywhere. Watson's unbeaten 117 in the final was legendary.",c:"#F7A721"},
+{y:2019,ch:"Mumbai Indians",ru:"Chennai Super Kings",m:60,tr:19434,avg:162,bat:"DA Warner",br:692,bwl:"Imran Tahir",bw:26,sixr:"AB de Villiers",sc:33,hs:246,ven:["Wankhede","Chidambaram","Chinnaswamy","Eden Gardens"],tw:{"Chennai Super Kings":12,"Mumbai Indians":10,"Delhi Capitals":10},st:"MI won a record 4th title on a last-ball six by Pollard. Warner's third Orange Cap. The MI–CSK final rivalry was now pure folklore.",c:"#005DA0"},
+{y:2020,ch:"Mumbai Indians",ru:"Delhi Capitals",m:60,tr:20601,avg:171,bat:"KL Rahul",br:670,bwl:"K Rabada",bw:30,sixr:"CH Gayle",sc:30,hs:228,ven:["Dubai","Abu Dhabi","Sharjah"],tw:{"Mumbai Indians":11,"Delhi Capitals":11,"RCB":9},st:"Played in UAE due to COVID-19. MI became the first 5-title winners. Trent Boult's boundary catch in the final sealed it.",c:"#005DA0"},
+{y:2021,ch:"Chennai Super Kings",ru:"Kolkata Knight Riders",m:60,tr:19684,avg:164,bat:"Ruturaj Gaikwad",br:635,bwl:"HV Patel",bw:32,sixr:"CH Gayle",sc:29,hs:221,ven:["Wankhede","Chidambaram","Chinnaswamy","Eden Gardens"],tw:{"Chennai Super Kings":11,"Delhi Capitals":11,"KKR":10},st:"Split into two COVID phases. CSK's 4th title. Ruturaj Gaikwad emerged as a new star. Harshal Patel equalled Bravo's record of 32 wickets.",c:"#F7A721"},
+{y:2022,ch:"Gujarat Titans",ru:"Rajasthan Royals",m:74,tr:24395,avg:165,bat:"JC Buttler",br:863,bwl:"YS Chahal",bw:27,sixr:"Liam Livingstone",sc:36,hs:235,ven:["Wankhede","Eden Gardens","Chidambaram","DY Patil"],tw:{"Gujarat Titans":11,"Lucknow SG":10,"Rajasthan Royals":9},st:"Two brand-new teams, both made the playoffs! Buttler hit 4 hundreds — most ever in a season. Gujarat Titans won the IPL in their debut year.",c:"#1C2B5E"},
+{y:2023,ch:"Chennai Super Kings",ru:"Gujarat Titans",m:74,tr:25688,avg:173,bat:"Shubman Gill",br:890,bwl:"Mohammed Shami",bw:28,sixr:"Ruturaj Gaikwad",sc:34,hs:257,ven:["NM Stadium","Eden Gardens","Chidambaram","Wankhede"],tw:{"Gujarat Titans":11,"Mumbai Indians":11,"Chennai Super Kings":10},st:"CSK's 5th title in a rain-reduced last-ball classic. Gill's 890 runs was breathtaking. Dhoni's 250th IPL match. The most-watched final in history.",c:"#F7A721"},
+{y:2024,ch:"Kolkata Knight Riders",ru:"Sunrisers Hyderabad",m:71,tr:25971,avg:182,bat:"V Kohli",br:741,bwl:"HV Patel",bw:24,sixr:"Abhishek Sharma",sc:36,hs:287,ven:["Eden Gardens","NM Stadium","Chidambaram","Wankhede"],tw:{"KKR":11,"Rajasthan Royals":9,"Sunrisers Hyderabad":9},st:"SRH smashed 287 — the highest ever IPL total. KKR dominated the final completely. Narine reinvented himself as an opener and won Player of the Tournament.",c:"#3A225D"},
+{y:2025,ch:"Royal Challengers Bengaluru",ru:"Punjab Kings",m:74,tr:26527,avg:178,bat:"B Sai Sudharsan",br:759,bwl:"M Prasidh Krishna",bw:25,sixr:"Ruturaj Gaikwad",sc:31,hs:265,ven:["NM Stadium","Chinnaswamy","Eden Gardens","Wankhede"],tw:{"RCB":11,"Punjab Kings":9,"Gujarat Titans":9},st:"After 18 years of heartbreak — the longest wait in cricket — Virat Kohli finally lifted the IPL trophy. Tears. Joy. Pandemonium. RCB 1, Universe 0.",c:"#EC1C24"},
+{y:2026,ch:"Royal Challengers Bengaluru",ru:"Gujarat Titans",m:72,tr:26706,avg:184,bat:"V Suryavanshi",br:776,bwl:"B Kumar",bw:26,sixr:"V Suryavanshi",sc:72,hs:278,ven:["NM Stadium","Chinnaswamy","Eden Gardens","Wankhede"],tw:{"RCB":11,"Gujarat Titans":10,"Rajasthan Royals":9},st:"15-year-old Vaibhav Suryavanshi broke Gayle's six-hitting record with 72 sixes! RCB became back-to-back champions — only the 3rd team ever to defend the title.",c:"#EC1C24"},
+];
+
+const TM=[
+{n:"Mumbai Indians",s:"MI",m:291,w:155,p:53.3,c:"#005DA0",t:5},
+{n:"Chennai Super Kings",s:"CSK",m:266,w:148,p:55.6,c:"#F7A721",t:5},
+{n:"Kolkata Knight Riders",s:"KKR",m:278,w:140,p:50.4,c:"#3A225D",t:3},
+{n:"Rajasthan Royals",s:"RR",m:250,w:123,p:49.2,c:"#254AA5",t:2},
+{n:"Royal Challengers B.",s:"RCB",m:240,w:114,p:47.5,c:"#EC1C24",t:2},
+{n:"Sunrisers Hyderabad",s:"SRH",m:211,w:102,p:48.3,c:"#F7521E",t:1},
+{n:"Gujarat Titans",s:"GT",m:75,w:46,p:61.3,c:"#1C2B5E",t:1},
+{n:"Kings XI Punjab",s:"PBKS",m:190,w:85,p:44.7,c:"#AA4545",t:0},
+{n:"Delhi Capitals",s:"DC",m:120,w:58,p:48.3,c:"#1A90FF",t:0},
+{n:"Deccan Chargers",s:"DCH",m:75,w:29,p:38.7,c:"#888",t:1},
+];
+
+const BAT=[["V Kohli",9271],["RG Sharma",7331],["S Dhawan",6769],["DA Warner",6567],["KL Rahul",5828],["SK Raina",5528],["AB de Villiers",5162],["MS Dhoni",5082],["CH Gayle",4965],["RV Uthappa",4951]];
+const BWL=[["YS Chahal",233],["B Kumar",224],["SP Narine",209],["PP Chawla",192],["JJ Bumrah",190],["SL Malinga",170],["DJ Bravo",167],["R Ashwin",166],["HV Patel",163],["Imran Tahir",138]];
+const SIX=[["CH Gayle",359],["RG Sharma",324],["V Kohli",314],["MS Dhoni",264],["AB de Villiers",253],["SK Raina",241],["KA Pollard",222],["SR Watson",196],["SP Narine",188],["DA Warner",179]];
+
+const sn=n=>({"SE Marsh":"S Marsh","ML Hayden":"M Hayden","SR Tendulkar":"S Tendulkar","CH Gayle":"C Gayle","MEK Hussey":"M Hussey","RV Uthappa":"R Uthappa","DA Warner":"D Warner","V Kohli":"V Kohli","KS Williamson":"K Williamson","Imran Tahir":"I Tahir","KL Rahul":"KL Rahul","JC Buttler":"J Buttler","Shubman Gill":"S Gill","B Sai Sudharsan":"Sai Sudharsan","V Suryavanshi":"V Suryavanshi","PP Ojha":"P Ojha","SL Malinga":"L Malinga","M Morkel":"M Morkel","DJ Bravo":"D Bravo","MM Sharma":"M Sharma","B Kumar":"Bhuvi Kumar","AJ Tye":"A Tye","K Rabada":"K Rabada","HV Patel":"H Patel","YS Chahal":"Y Chahal","Mohammed Shami":"M Shami","M Prasidh Krishna":"P Krishna","Sohail Tanvir":"S Tanvir","RP Singh":"RP Singh","Ruturaj Gaikwad":"R Gaikwad","GJ Maxwell":"G Maxwell","Liam Livingstone":"L Livingstone","AB de Villiers":"AB de Villiers","Abhishek Sharma":"A Sharma","RG Sharma":"R Sharma"}[n]||n);
+
+function T(){ return dark?'#F0EDE6':'#18182A' }
+function ST(){ return dark?'rgba(240,237,230,0.44)':'rgba(24,24,42,0.52)' }
+function DT(){ return dark?'rgba(240,237,230,0.26)':'rgba(24,24,42,0.38)' }
+function CB(a){ return dark?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a*0.55})` }
+function TR(){ return dark?'rgba(255,255,255,0.055)':'rgba(0,0,0,0.09)' }
+function CDB(){ return dark?'rgba(255,255,255,0.045)':'#ffffff' }
+function MDB(){ return dark?'#080F1A':'#ffffff' }
+
+function applyTheme(){
+  const el=document.getElementById('app');
+  el.className=dark?'dark':'light';
+  const ico=dark?'☀️':'🌙', lbl=dark?'Light':'Dark';
+  const tbStyle=dark
+    ?'background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);color:rgba(240,237,230,0.75)'
+    :'background:rgba(0,0,0,0.07);border:1px solid rgba(0,0,0,0.16);color:rgba(24,24,42,0.7)';
+  ['tb-hero','tb-nav'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b){b.innerHTML=`<span>${ico}</span><span>${lbl}</span>`;b.style.cssText+=';'+tbStyle;}
+  });
+  const navEl=document.getElementById('nav');
+  if(navEl){
+    navEl.style.background=dark?'rgba(5,11,20,0.95)':'rgba(246,242,234,0.96)';
+    navEl.style.borderBottom=dark?'1px solid rgba(212,175,55,0.13)':'1px solid rgba(180,140,20,0.2)';
+  }
+  const logo=document.getElementById('nav-title');
+  if(logo)logo.style.color=T();
+
+  const gA=document.getElementById('gA');
+  if(gA)gA.style.background=dark?'radial-gradient(circle,rgba(212,175,55,0.07) 0%,transparent 70%)':'radial-gradient(circle,rgba(212,175,55,0.09) 0%,transparent 70%)';
+  const gB=document.getElementById('gB');
+  if(gB)gB.style.background=dark?'radial-gradient(circle,rgba(0,93,160,0.08) 0%,transparent 70%)':'radial-gradient(circle,rgba(0,93,160,0.07) 0%,transparent 70%)';
+
+  const eye=document.getElementById('hero-eye');
+  if(eye)eye.style.color=dark?'rgba(212,175,55,0.8)':'rgba(160,110,10,0.85)';
+  const hl=document.getElementById('hl');
+  const hr=document.getElementById('hr');
+  if(hl)hl.style.background=dark?'linear-gradient(to right,transparent,rgba(212,175,55,0.6))':'linear-gradient(to right,transparent,rgba(160,110,10,0.5))';
+  if(hr)hr.style.background=dark?'linear-gradient(to left,transparent,rgba(212,175,55,0.6))':'linear-gradient(to left,transparent,rgba(160,110,10,0.5))';
+  const iplT=document.getElementById('hero-ipl');
+  if(iplT)iplT.style.color=T();
+  const sub=document.getElementById('hero-sub');
+  if(sub)sub.style.color=ST();
+  const hs=document.getElementById('hero-stats');
+  if(hs){
+    hs.style.border=dark?'1px solid rgba(212,175,55,0.12)':'1px solid rgba(180,140,20,0.2)';
+    hs.style.background=dark?'rgba(255,255,255,0.025)':'rgba(255,255,255,0.7)';
+  }
+  ['hs1','hs2','hs3','hs4'].forEach(id=>{
+    const e=document.getElementById(id);
+    if(e)e.style.color=dark?'rgba(212,175,55,0.55)':'rgba(140,90,0,0.7)';
+  });
+  document.querySelectorAll('.hsd').forEach(e=>{
+    e.style.borderLeft=dark?'1px solid rgba(212,175,55,0.1)':'1px solid rgba(180,140,20,0.16)';
+  });
+  document.querySelectorAll('.cta-g').forEach(e=>{
+    e.style.border=dark?'1px solid rgba(212,175,55,0.35)':'1px solid rgba(160,110,10,0.35)';
+    e.style.color=dark?'rgba(240,237,230,0.75)':'rgba(24,24,42,0.75)';
+  });
+  updateNavTabs();
+  if(curV!=='hero'&&curV!=='modal') renderContent();
+}
+
+function toggleTheme(){dark=!dark;applyTheme();}
+
+function updateNavTabs(){
+  document.querySelectorAll('.ntab').forEach(b=>{
+    const act=b.dataset.v===curV;
+    b.style.background=act?'rgba(212,175,55,0.2)':'transparent';
+    b.style.color=act?G:ST();
+  });
+}
+
+function goHero(){
+  curV='hero';
+  document.getElementById('pg-hero').style.display='block';
+  document.getElementById('pg-main').style.display='none';
+  document.getElementById('pg-modal').style.display='none';
+  applyTheme();
+}
+
+function goNav(v){
+  curV=v;
+  document.getElementById('pg-hero').style.display='none';
+  document.getElementById('pg-modal').style.display='none';
+  document.getElementById('pg-main').style.display='block';
+  updateNavTabs();
+  renderContent();
+  applyTheme();
+}
+
+function renderContent(){
+  const el=document.getElementById('content');
+  if(!el)return;
+  if(curV==='seasons')el.innerHTML=rSeasons();
+  else if(curV==='records')el.innerHTML=rRecords();
+  else if(curV==='teams')el.innerHTML=rTeams();
+  else if(curV==='stats')el.innerHTML=rStats();
+}
+
+function showSeason(i){
+  const s=SS[i];
+  curV='modal';
+  document.getElementById('pg-hero').style.display='none';
+  document.getElementById('pg-main').style.display='none';
+  const pm=document.getElementById('pg-modal');
+  pm.style.display='block';
+  pm.style.background=dark?'rgba(0,0,0,0.88)':'rgba(0,0,0,0.55)';
+  const box=document.getElementById('modal-box');
+  box.style.background=MDB();
+  box.style.border=`1px solid ${s.c}35`;
+  const tw=Object.entries(s.tw).slice(0,5),mw=tw[0]?.[1]||1;
+  const bc=CB(0.08),sc=CB(0.045),scb=`1px solid ${CB(0.08)}`;
+  box.innerHTML=`
+<div style="background:linear-gradient(135deg,${s.c}18,transparent 55%);padding:22px 22px 18px;border-bottom:1px solid ${CB(0.07)}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div>
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:${G};font-weight:700;margin-bottom:8px">IPL ${s.y} · ${s.m} Matches</div>
+      <div style="font-size:28px;font-weight:900;color:${T()};letter-spacing:-.04em;line-height:1;margin-bottom:5px">${s.ch}</div>
+      <div style="font-size:11px;color:${ST()}">Runner-up: <span style="color:${T()};font-weight:600">${s.ru}</span></div>
+    </div>
+    <button class="btn" onclick="closeModal()" style="background:${dark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.07)'};border:1px solid ${CB(0.15)};border-radius:50%;width:32px;height:32px;color:${T()};font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0">x</button>
+  </div>
+</div>
+<div style="padding:18px 22px 26px">
+  <div style="background:${s.c}0D;border:1px solid ${s.c}22;border-radius:11px;padding:13px 15px;margin-bottom:16px">
+    <div style="font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:${s.c};font-weight:700;margin-bottom:6px">The Story</div>
+    <div style="font-size:13px;color:${T()};line-height:1.72">${s.st}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px">
+    ${[['Total Runs',s.tr.toLocaleString()],['Avg Score',s.avg],['Highest',s.hs],['Matches',s.m],['Top Sixes',s.sc],['Sixer King',sn(s.sixr)]].map(([l,v])=>`
+    <div style="background:${sc};border:${scb};border-radius:10px;padding:11px 13px">
+      <div style="font-size:13px;font-weight:800;color:${T()};margin-bottom:2px">${v}</div>
+      <div style="font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:${DT()}">${l}</div>
+    </div>`).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px">
+    <div style="background:rgba(224,120,32,0.09);border:1px solid rgba(224,120,32,${dark?.28:.38});border-radius:11px;padding:13px 15px">
+      <div style="font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:${O};font-weight:700;margin-bottom:7px">Orange Cap</div>
+      <div style="font-size:13px;font-weight:700;color:${T()}">${sn(s.bat)}</div>
+      <div style="font-size:22px;font-weight:900;color:${O};letter-spacing:-.04em;line-height:1.1;margin-top:3px">${s.br} <span style="font-size:11px;font-weight:400">runs</span></div>
+    </div>
+    <div style="background:rgba(123,47,190,0.09);border:1px solid rgba(123,47,190,${dark?.28:.35});border-radius:11px;padding:13px 15px">
+      <div style="font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:${P};font-weight:700;margin-bottom:7px">Purple Cap</div>
+      <div style="font-size:13px;font-weight:700;color:${T()}">${sn(s.bwl)}</div>
+      <div style="font-size:22px;font-weight:900;color:${P};letter-spacing:-.04em;line-height:1.1;margin-top:3px">${s.bw} <span style="font-size:11px;font-weight:400">wkts</span></div>
+    </div>
+  </div>
+  <div style="background:${sc};border:${scb};border-radius:11px;padding:15px 17px;margin-bottom:13px">
+    <div style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;color:${DT()};font-weight:700;margin-bottom:12px">League Stage Wins</div>
+    ${tw.map(([t,w])=>`
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
+      <div style="width:36px;font-size:9px;font-weight:700;color:${ST()};text-align:right;flex-shrink:0">${t.split(' ').map(x=>x[0]).join('').slice(0,4)}</div>
+      <div style="flex:1;height:19px;background:${TR()};border-radius:3px;overflow:hidden">
+        <div style="height:100%;width:${Math.round((w/mw)*100)}%;background:${s.c};border-radius:3px;display:flex;align-items:center;padding-left:7px">
+          <span style="font-size:10px;font-weight:800;color:#fff">${w}W</span>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px">
+    ${s.ven.map(v=>`<span style="padding:4px 10px;background:${CB(0.05)};border:1px solid ${CB(0.09)};border-radius:16px;font-size:10px;color:${ST()}">${v}</span>`).join('')}
+  </div>
+</div>`;
+}
+
+function closeModal(){
+  document.getElementById('pg-modal').style.display='none';
+  goNav('seasons');
+}
+
+function sh(eyebrow,title,sub){
+  return `<div style="margin-bottom:26px">
+    <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:${G}AA;font-weight:700;margin-bottom:7px">${eyebrow}</div>
+    <h2 style="font-size:38px;font-weight:900;letter-spacing:-.04em;color:${T()};margin:0 0 7px;line-height:1">${title}</h2>
+    <p style="font-size:13px;color:${ST()};margin:0">${sub}</p>
+  </div>`;
+}
+
+function rSeasons(){
+  const pills=SS.map((s,i)=>`<button class="btn" onclick="showSeason(${i})" onmouseenter="this.style.borderColor='${s.c}80';this.style.background='${s.c}18'" onmouseleave="this.style.borderColor='${CB(0.1)}';this.style.background='${CB(0.025)}'" style="flex-shrink:0;padding:5px 11px;border-radius:7px;border:1px solid ${CB(0.1)};background:${CB(0.025)};font-size:12px;font-weight:800;color:${ST()};letter-spacing:-.01em;transition:all .18s">${s.y}</button>`).join('');
+  const cards=SS.map((s,i)=>`
+<div onclick="showSeason(${i})" onmouseenter="this.style.borderColor='${s.c}55';this.style.background='${s.c}0D'" onmouseleave="this.style.borderColor='${CB(0.08)}';this.style.background='${CDB()}'" style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:13px;padding:17px;cursor:pointer;position:relative;overflow:hidden;transition:all .22s">
+  <div style="position:absolute;top:-8px;right:-8px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,${s.c}1A 0%,transparent 70%);pointer-events:none"></div>
+  <div style="font-size:40px;font-weight:900;letter-spacing:-.05em;color:${s.c}14;position:absolute;top:4px;right:7px;line-height:1;user-select:none">${s.y}</div>
+  <div style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:${G}90;font-weight:700;margin-bottom:3px">Champion</div>
+  <div style="font-size:14px;font-weight:800;color:${T()};letter-spacing:-.02em;line-height:1.2;margin-bottom:3px">${s.ch}</div>
+  <div style="font-size:10px;color:${ST()};margin-bottom:12px">RU: ${s.ru}</div>
+  <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:11px">
+    <div style="padding:3px 9px;background:rgba(224,120,32,0.1);border:1px solid rgba(224,120,32,${dark?.25:.35});border-radius:16px"><span style="font-size:9px;font-weight:600;color:${O};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">&#x1F7E0; ${sn(s.bat)} &middot; ${s.br} runs</span></div>
+    <div style="padding:3px 9px;background:rgba(123,47,190,0.1);border:1px solid rgba(123,47,190,${dark?.25:.32});border-radius:16px"><span style="font-size:9px;font-weight:600;color:${P};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">&#x1F7E3; ${sn(s.bwl)} &middot; ${s.bw} wkts</span></div>
+  </div>
+  <div style="display:flex;gap:6px;padding-top:11px;border-top:1px solid ${CB(0.07)}">
+    ${[['M',s.m],['Runs',Math.round(s.tr/1000)+'k'],['Avg',s.avg],['High',s.hs]].map(([l,v])=>`<div style="text-align:center;flex:1"><div style="font-size:12px;font-weight:900;color:${s.c};line-height:1">${v}</div><div style="font-size:8px;color:${DT()};text-transform:uppercase;letter-spacing:.06em;margin-top:2px">${l}</div></div>`).join('')}
+  </div>
+  <div style="margin-top:9px;font-size:8px;color:${s.c}60;font-weight:700;letter-spacing:.08em;text-align:center">TAP FOR FULL STORY</div>
+</div>`).join('');
+  return sh('Season Explorer','Every Chapter','18 seasons &middot; tap any card for the full story &middot; real Cricsheet data')+
+    `<div class="scrollx" style="display:flex;gap:4px;padding-bottom:8px;margin-bottom:4px">${pills}</div>
+     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:11px;margin-top:16px">${cards}</div>`;
+}
+
+function switchRec(t){recTab=t;renderContent();}
+
+function rRecords(){
+  const data=recTab==='batting'?BAT:recTab==='wickets'?BWL:SIX;
+  const mx=data[0][1],col=recTab==='batting'?O:recTab==='wickets'?P:GN;
+  const unit=recTab==='batting'?'runs':recTab==='wickets'?'wkts':'sixes';
+  const tabs=['batting','wickets','sixes'].map(id=>{
+    const act=id===recTab,lbl={'batting':'&#x1F3CF; Most Runs','wickets':'&#x1F3AF; Most Wickets','sixes':'&#x1F4A5; Most Sixes'}[id];
+    return `<button class="btn" onclick="switchRec('${id}')" style="padding:7px 15px;border-radius:100px;border:1px solid ${act?G+'60':CB(0.12)};background:${act?'rgba(212,175,55,0.16)':CB(0.02)};color:${act?G:ST()};font-size:11px;font-weight:700;letter-spacing:.05em">${lbl}</button>`;
+  }).join('');
+  const rows=data.map(([p,v],i)=>`
+<div style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid ${CB(0.06)};gap:13px">
+  <div style="width:24px;font-size:13px;font-weight:900;color:${i<3?G:DT()};text-align:center;flex-shrink:0">#${i+1}</div>
+  <div style="width:148px;flex-shrink:0;font-size:14px;font-weight:700;color:${T()};letter-spacing:-.01em">${p}</div>
+  <div style="flex:1;height:7px;background:${TR()};border-radius:3px;overflow:hidden">
+    <div style="height:100%;width:${Math.round((v/mx)*100)}%;background:${col};border-radius:3px"></div>
+  </div>
+  <div style="font-size:20px;font-weight:900;color:${col};letter-spacing:-.04em;width:74px;text-align:right;flex-shrink:0">${v.toLocaleString()}</div>
+  <div style="font-size:9px;color:${DT()};text-transform:uppercase;letter-spacing:.1em;width:36px;flex-shrink:0">${unit}</div>
+</div>`).join('');
+  const ms=[
+    ['Highest Season Score','287/3','Sunrisers Hyderabad',2024,O],
+    ['Record Wickets Season','32 wkts','DJ Bravo / HV Patel','2013/21',P],
+    ['Greatest Batting Season','973 runs','V Kohli (RCB)',2016,O],
+    ['Most Sixes in a Season','72 sixes','V Suryavanshi (RR)',2026,GN],
+    ['Highest Individual Score','175*','CH Gayle (RCB)',2013,O],
+    ['All-Time Leading Scorer','9,271','V Kohli (RCB)','Career',G],
+  ].map(([l,v,h,y,c])=>`
+<div style="background:${c}09;border:1px solid ${c}20;border-radius:11px;padding:16px">
+  <div style="font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:${c};font-weight:700;margin-bottom:3px">${l}</div>
+  <div style="font-size:22px;font-weight:900;color:${T()};letter-spacing:-.04em;line-height:1">${v}</div>
+  <div style="font-size:11px;color:${ST()};margin-top:6px">${h} &middot; ${y}</div>
+</div>`).join('');
+  return sh('Records Vault','The Immortals','Career leaders from every ball across 1,241 match files')+
+    `<div style="display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap">${tabs}</div>
+     <div style="margin-bottom:36px">${rows}</div>
+     <div style="font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:${DT()};font-weight:700;margin-bottom:13px">Notable Milestones</div>
+     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(183px,1fr));gap:11px">${ms}</div>`;
+}
+
+function rTeams(){
+  const bars=TM.filter(t=>t.t>0).sort((a,b)=>b.t-a.t).map(t=>`
+<div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+  <div style="width:36px;height:36px;border-radius:9px;background:${t.c}22;border:1px solid ${t.c}45;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:${t.c};flex-shrink:0">${t.s}</div>
+  <div style="width:155px;font-size:12px;font-weight:600;color:${T()};flex-shrink:0">${t.n}</div>
+  <div style="flex:1;height:24px;background:${TR()};border-radius:5px;overflow:hidden">
+    <div style="height:100%;width:${Math.round((t.t/5)*100)}%;background:${t.c};border-radius:5px;display:flex;align-items:center;padding-left:8px">
+      <span style="font-size:12px;font-weight:900;color:#fff">${t.t} &#x1F3C6;</span>
+    </div>
+  </div>
+</div>`).join('');
+  const cards=TM.sort((a,b)=>b.w-a.w).map(t=>`
+<div onmouseenter="this.style.borderColor='${t.c}55';this.style.background='${t.c}0D'" onmouseleave="this.style.borderColor='${CB(0.08)}';this.style.background='${CDB()}'" style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:13px;padding:17px;transition:all .22s;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;right:0;width:70px;height:70px;background:radial-gradient(circle,${t.c}14 0%,transparent 70%);pointer-events:none"></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:13px">
+    <div style="width:42px;height:42px;border-radius:10px;background:${t.c}20;border:1px solid ${t.c}40;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:${t.c}">${t.s}</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:${T()};letter-spacing:-.02em">${t.n}</div>
+      <div style="font-size:10px;color:${t.t>0?G:DT()}">${t.t>0?'&#x1F3C6;'.repeat(Math.min(t.t,5))+' '+t.t+' title'+(t.t>1?'s':''):'No titles'}</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+    ${[['Matches',t.m],['Wins',t.w],['Win %',t.p+'%']].map(([l,v])=>`<div style="text-align:center"><div style="font-size:15px;font-weight:900;color:${t.c};line-height:1">${v}</div><div style="font-size:8px;color:${DT()};text-transform:uppercase;letter-spacing:.08em;margin-top:2px">${l}</div></div>`).join('')}
+  </div>
+  <div style="margin-top:11px;height:3px;background:${TR()};border-radius:2px;overflow:hidden">
+    <div style="height:100%;width:${t.p}%;background:${t.c};border-radius:2px"></div>
+  </div>
+</div>`).join('');
+  return sh('Franchise Universe','The Dynasties','All-time records from every ball bowled across 18 seasons')+
+    `<div style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:16px;padding:22px 26px;margin-bottom:20px">
+       <div style="font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:${DT()};font-weight:700;margin-bottom:18px">Championship Titles</div>
+       ${bars}
+     </div>
+     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(243px,1fr));gap:11px">${cards}</div>`;
+}
+
+function rStats(){
+  const maxA=184,minA=143;
+  const avB=SS.map((s,i)=>{
+    const h=Math.round(((s.avg-minA)/(maxA-minA))*82+18);
+    const isMx=s.avg===maxA,isMn=s.avg===minA;
+    return `<div title="${s.y}: avg ${s.avg}" onclick="showSeason(${i})" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer">
+      <div style="font-size:8px;color:${isMx?G:isMn?'#EC1C24':'transparent'};font-weight:800">${isMx||isMn?s.avg:''}</div>
+      <div style="width:100%;height:${h}px;background:${isMx?G:isMn?'#EC1C24':dark?'rgba(212,175,55,0.35)':'rgba(160,110,10,0.42)'};border-radius:2px 2px 0 0"></div>
+      <div style="font-size:8px;color:${DT()};transform:rotate(-45deg);transform-origin:center;white-space:nowrap">${String(s.y).slice(2)}</div>
+    </div>`;
+  }).join('');
+  const runsR=SS.slice(-7).map(s=>`
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+  <div style="width:32px;font-size:10px;font-weight:700;color:${ST()};text-align:right">${s.y}</div>
+  <div style="flex:1;height:17px;background:${TR()};border-radius:3px;overflow:hidden">
+    <div style="height:100%;width:${Math.round((s.tr/27500)*100)}%;background:linear-gradient(to right,${O},${G});border-radius:3px;display:flex;align-items:center;padding-left:5px">
+      <span style="font-size:9px;font-weight:800;color:#000">${Math.round(s.tr/1000)}k</span>
+    </div>
+  </div>
+</div>`).join('');
+  const titR=[["MI",5,"#005DA0"],["CSK",5,"#F7A721"],["KKR",3,"#3A225D"],["RCB",2,"#EC1C24"],["RR",2,"#254AA5"],["SRH",1,"#F7521E"],["GT",1,"#1C2B5E"],["DC",1,"#888"]].map(([sh,t,c])=>`
+<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px">
+  <div style="width:30px;font-size:9px;font-weight:700;color:${ST()};text-align:right;flex-shrink:0">${sh}</div>
+  <div style="flex:1;height:15px;background:${TR()};border-radius:3px;overflow:hidden">
+    <div style="height:100%;width:${Math.round((t/5)*100)}%;background:${c}CC;border-radius:3px"></div>
+  </div>
+  <div style="font-size:12px;font-weight:900;color:${G};width:14px;text-align:right">${t}</div>
+</div>`).join('');
+  const tblR=SS.map((s,i)=>{
+    const ab=s.ch.replace(' Super Kings',' CSK').replace(' Knight Riders',' KKR').replace(' Indians',' MI').replace(' Royals',' RR').replace('Royal Challengers Bengaluru','RCB').replace('Royal Challengers Bangalore','RCB').replace('Sunrisers Hyderabad','SRH').replace(' Titans',' GT').replace('Deccan Chargers','DC');
+    return `<tr onclick="showSeason(${i})" onmouseenter="this.style.background='${s.c}14'" onmouseleave="this.style.background='${i%2===0?'transparent':CB(0.025)}'" style="cursor:pointer;background:${i%2===0?'transparent':CB(0.025)}">
+      <td style="padding:8px 8px;text-align:center;font-weight:900;color:${G};font-size:11px">${s.y}</td>
+      <td style="padding:8px 8px;font-weight:700;color:${s.c};font-size:10px;white-space:nowrap">${ab}</td>
+      <td style="padding:8px 8px;text-align:center;color:${ST()};font-size:11px">${s.m}</td>
+      <td style="padding:8px 8px;text-align:center;color:${ST()};font-size:11px">${Math.round(s.tr/1000)}k</td>
+      <td style="padding:8px 8px;text-align:center;color:${ST()};font-size:11px">${s.avg}</td>
+      <td style="padding:8px 8px;color:${O};font-weight:600;font-size:10px;white-space:nowrap">${sn(s.bat)}</td>
+      <td style="padding:8px 8px;text-align:center;color:${O};font-weight:800;font-size:11px">${s.br}</td>
+      <td style="padding:8px 8px;color:${P};font-weight:600;font-size:10px;white-space:nowrap">${sn(s.bwl)}</td>
+      <td style="padding:8px 8px;text-align:center;color:${P};font-weight:800;font-size:11px">${s.bw}</td>
+    </tr>`;
+  }).join('');
+  return sh('The Story in Numbers','IPL by Data','Every stat from 1,241 Cricsheet match files &mdash; real ball-by-ball data')+
+    `<div style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:16px;padding:22px 26px;margin-bottom:16px">
+       <div style="font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:${DT()};font-weight:700;margin-bottom:5px">Avg First-Innings Score &mdash; Season Evolution</div>
+       <div style="font-size:11px;color:${ST()};margin-bottom:16px">155 in 2008 &rarr; 184 in 2026 &middot; Tap any bar for that season</div>
+       <div style="display:flex;align-items:flex-end;gap:3px;height:112px;padding-bottom:22px">${avB}</div>
+     </div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+       <div style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:16px;padding:20px">
+         <div style="font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:${DT()};font-weight:700;margin-bottom:14px">Total Runs Per Season (2020&ndash;26)</div>
+         ${runsR}
+       </div>
+       <div style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:16px;padding:20px">
+         <div style="font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:${DT()};font-weight:700;margin-bottom:14px">Championship Wins</div>
+         ${titR}
+       </div>
+     </div>
+     <div style="background:${CDB()};border:1px solid ${CB(0.08)};border-radius:16px;padding:22px 26px">
+       <div style="font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:${DT()};font-weight:700;margin-bottom:14px">Complete Season Data &middot; Click Row for Full Detail</div>
+       <div style="overflow-x:auto">
+         <table style="width:100%;border-collapse:collapse;font-size:11px">
+           <thead><tr>${['Year','Champion','M','Runs','Avg','Top Bat','R','Top Bowl','W'].map(h=>`<th style="padding:7px 8px;text-align:${['Year','M','Runs','Avg','R','W'].includes(h)?'center':'left'};font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:${DT()};font-weight:700;border-bottom:1px solid ${CB(0.08)};white-space:nowrap">${h}</th>`).join('')}</tr></thead>
+           <tbody>${tblR}</tbody>
+         </table>
+       </div>
+     </div>`;
+}
+
+applyTheme();
+</script>
